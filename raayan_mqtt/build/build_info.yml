@@ -1,0 +1,61 @@
+cmake:
+  application:
+    configuration-dir: '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt'
+    source-dir: '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt'
+  board:
+    name: 'jag_f401rb'
+    path:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb'
+    qualifiers: 'stm32f401xc'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb.dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay'
+    include-dirs:
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/ambiq/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/atmel/include'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/bouffalolab/include'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/gigadevice/include'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/microchip/include'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/microchip/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/nuvoton/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/nxp/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/stm32/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/modules/hal/ti/dts'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/include'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/vendor'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/rx'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/x86'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/xtensa'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/sparc'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/riscv'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/posix'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm64'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arc'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts'
+    user-files:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay'
+  kconfig:
+    files:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb_defconfig'
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/prj.conf'
+    user-files:
+     - '/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/home/dell/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.4.0'
+    zephyr-base: '/home/dell/Zephyr_rtos/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: '/home/dell/Zephyr_rtos/.venv/bin/west build -p always -b jag_f401rb'
+  topdir: '/home/dell/Zephyr_rtos/zephyrproject'
+  version: '1.5.0'

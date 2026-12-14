@@ -1,0 +1,2 @@
+# Load board Kconfig descriptions.
+osource "/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/Kconfig.jag_f401rb"

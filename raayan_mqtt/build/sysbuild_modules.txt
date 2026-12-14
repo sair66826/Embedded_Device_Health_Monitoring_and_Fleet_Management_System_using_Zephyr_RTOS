@@ -1,0 +1,1 @@
+"mcuboot":"/home/dell/Zephyr_rtos/zephyrproject/bootloader/mcuboot":"/home/dell/Zephyr_rtos/zephyrproject/bootloader/mcuboot/boot/zephyr/sysbuild"

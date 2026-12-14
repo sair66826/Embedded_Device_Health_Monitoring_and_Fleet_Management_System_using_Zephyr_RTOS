@@ -1,0 +1,36 @@
+empty_file.o: \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/misc/empty_file.c \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb.dts \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401Xc.dtsi \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401.dtsi \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/armv7-m.dtsi \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/skeleton.dtsi \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_macro.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_loops.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_listify.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_is_eq.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_inc.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_dec.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_x2.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32f4_clock.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32_common_clocks.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/i2c/i2c.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/gpio/gpio.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pwm/pwm.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pwm/stm32_pwm.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dma/stm32_dma.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32f2_4_7_reset.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32-common.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/sensor/qdec_stm32.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/power/stm32_pwr.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/freq.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/mem.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl-common.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/display/panel.h \
+ /home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/mipi_dbi/mipi_dbi.h

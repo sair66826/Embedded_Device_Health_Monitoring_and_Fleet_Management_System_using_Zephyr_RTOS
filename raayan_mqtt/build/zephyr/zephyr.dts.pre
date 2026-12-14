@@ -1,0 +1,1373 @@
+# 0 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/misc/empty_file.c"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb.dts" 1
+/dts-v1/;
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401Xc.dtsi" 1 3 4
+
+
+
+
+
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401.dtsi" 1 3 4
+
+
+
+
+
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 1 3 4
+# 10 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/armv7-m.dtsi" 1 3 4
+
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/skeleton.dtsi" 1 3 4
+# 9 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/skeleton.dtsi" 3 4
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ chosen {};
+
+ aliases {};
+};
+# 4 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/armv7-m.dtsi" 2 3 4
+
+/ {
+ soc {
+  #address-cells = <1>;
+  #size-cells = <1>;
+  compatible = "simple-bus";
+  interrupt-parent = <&nvic>;
+  ranges;
+
+  nvic: interrupt-controller@e000e100 {
+   #address-cells = <1>;
+   compatible = "arm,v7m-nvic";
+   reg = <0xe000e100 0xc00>;
+   interrupt-controller;
+   #interrupt-cells = <2>;
+  };
+
+  systick: timer@e000e010 {
+   compatible = "arm,armv7m-systick";
+   reg = <0xe000e010 0x10>;
+  };
+ };
+};
+# 11 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 1 3 4
+# 9 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 1 3 4
+# 19 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 1 3 4
+# 34 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 1 3 4
+# 18 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 1 3 4
+# 1465 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_listify.h" 1 3 4
+# 1466 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_loops.h" 2 3 4
+# 19 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 203 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_is_eq.h" 1 3 4
+# 204 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 234 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_inc.h" 1 3 4
+# 235 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_dec.h" 1 3 4
+# 238 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+
+
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal_util_x2.h" 1 3 4
+# 241 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_internal.h" 2 3 4
+# 35 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/sys/util_macro.h" 2 3 4
+# 20 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dt-util.h" 2 3 4
+# 10 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/adc/adc.h" 2 3 4
+# 12 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32f4_clock.h" 1 3 4
+# 9 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32f4_clock.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32_common_clocks.h" 1 3 4
+# 10 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/clock/stm32f4_clock.h" 2 3 4
+# 13 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/i2c/i2c.h" 1 3 4
+# 14 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/gpio/gpio.h" 1 3 4
+# 15 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pwm/pwm.h" 1 3 4
+# 16 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pwm/stm32_pwm.h" 1 3 4
+# 17 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/dma/stm32_dma.h" 1 3 4
+# 18 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32f2_4_7_reset.h" 1 3 4
+# 10 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32f2_4_7_reset.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32-common.h" 1 3 4
+# 11 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/reset/stm32f2_4_7_reset.h" 2 3 4
+# 19 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/sensor/qdec_stm32.h" 1 3 4
+# 20 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/power/stm32_pwr.h" 1 3 4
+# 21 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/freq.h" 1 3 4
+# 22 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/common/mem.h" 1 3 4
+# 23 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 2 3 4
+
+/ {
+ chosen {
+  zephyr,flash-controller = &flash;
+  zephyr,system-timer-companion = &rtc;
+ };
+
+ cpus {
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  cpu0: cpu@0 {
+   device_type = "cpu";
+   compatible = "arm,cortex-m4f";
+   reg = <0>;
+   cpu-power-states = <&stop>;
+  };
+
+  power-states {
+   stop: stop {
+    compatible = "zephyr,power-state";
+    power-state-name = "suspend-to-idle";
+
+
+
+
+
+
+    min-residency-us = <400>;
+    exit-latency-us = <300>;
+   };
+  };
+ };
+
+ sram0: memory@20000000 {
+  compatible = "zephyr,memory-region", "mmio-sram";
+  zephyr,memory-region = "SRAM0";
+ };
+
+ clocks {
+  clk_hse: clk-hse {
+   #clock-cells = <0>;
+   compatible = "st,stm32-hse-clock";
+   status = "disabled";
+  };
+
+  clk_hsi: clk-hsi {
+   #clock-cells = <0>;
+   compatible = "fixed-clock";
+   clock-frequency = <(((16) * 1000) * 1000)>;
+   status = "disabled";
+  };
+
+  clk_lse: clk-lse {
+   #clock-cells = <0>;
+   compatible = "fixed-clock";
+   clock-frequency = <32768>;
+   status = "disabled";
+  };
+
+  clk_lsi: clk-lsi {
+   #clock-cells = <0>;
+   compatible = "fixed-clock";
+   clock-frequency = <((32) * 1000)>;
+   status = "disabled";
+  };
+
+  pll: pll {
+   #clock-cells = <0>;
+   compatible = "st,stm32fx-pll-clock";
+   status = "disabled";
+  };
+ };
+
+ mcos {
+  mco1: mco1 {
+   compatible = "st,stm32-clock-mco";
+   clock-names = "clksel";
+   status = "disabled";
+  };
+
+  mco2: mco2 {
+   compatible = "st,stm32-clock-mco";
+   clock-names = "clksel";
+   status = "disabled";
+  };
+ };
+
+ soc {
+  flash: flash-controller@40023c00 {
+   compatible = "st,stm32-flash-controller", "st,stm32f4-flash-controller";
+   reg = <0x40023c00 0x400>;
+   interrupts = <4 0>;
+
+   #address-cells = <1>;
+   #size-cells = <1>;
+
+   flash0: flash@8000000 {
+    compatible = "st,stm32f4-nv-flash", "st,stm32-nv-flash",
+          "soc-nv-flash";
+
+    write-block-size = <1>;
+
+    max-erase-time = <4000>;
+   };
+
+   st_nvm_user_otp: flash@1fff7800 {
+    compatible = "st,stm32-nvm-otp";
+    reg = <0x1fff7800 512>;
+    status = "disabled";
+   };
+# 146 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f4.dtsi" 3 4
+   flash@1fff7a00 {
+    compatible = "st,stm32-nvm-otp";
+    reg = <0x1fff7a00 256>;
+
+    nvmem-layout {
+     compatible = "fixed-layout";
+     #address-cells = <1>;
+     #size-cells = <1>;
+
+     vrefint_otp: vrefint@2a {
+      reg = <0x2a 0x2>;
+      #nvmem-cell-cells = <0>;
+      read-only;
+     };
+
+     ts_cal1_otp: ts-cal1@2c {
+      reg = <0x2c 0x2>;
+      #nvmem-cell-cells = <0>;
+      read-only;
+     };
+
+     ts_cal2_otp: ts-cal2@2e {
+      reg = <0x2e 0x2>;
+      #nvmem-cell-cells = <0>;
+      read-only;
+     };
+    };
+   };
+  };
+
+  rcc: rcc@40023800 {
+   compatible = "st,stm32f4-rcc";
+   #clock-cells = <2>;
+   reg = <0x40023800 0x400>;
+
+   rctl: reset-controller {
+    compatible = "st,stm32-rcc-rctl";
+    #reset-cells = <1>;
+   };
+  };
+
+  exti: interrupt-controller@40013c00 {
+   compatible = "st,stm32-exti";
+   interrupt-controller;
+   #interrupt-cells = <1>;
+   #address-cells = <0>;
+   reg = <0x40013c00 0x400>;
+   clocks = <&rcc (0x044) (1 << 14)>;
+   num-lines = <32>;
+   interrupts = <6 0>, <7 0>, <8 0>, <9 0>,
+         <10 0>, <23 0>, <40 0>;
+   interrupt-names = "line0", "line1", "line2", "line3",
+       "line4", "line5-9", "line10-15";
+   line-ranges = <0 1>, <1 1>, <2 1>, <3 1>,
+          <4 1>, <5 5>, <10 6>;
+  };
+
+  pinctrl: pin-controller@40020000 {
+   compatible = "st,stm32-pinctrl";
+   #address-cells = <1>;
+   #size-cells = <1>;
+   reg = <0x40020000 0x2000>;
+
+   gpioa: gpio@40020000 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40020000 0x400>;
+    clocks = <&rcc (0x030) (1 << 0)>;
+   };
+
+   gpiob: gpio@40020400 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40020400 0x400>;
+    clocks = <&rcc (0x030) (1 << 1)>;
+   };
+
+   gpioc: gpio@40020800 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40020800 0x400>;
+    clocks = <&rcc (0x030) (1 << 2)>;
+   };
+
+   gpiod: gpio@40020c00 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40020c00 0x400>;
+    clocks = <&rcc (0x030) (1 << 3)>;
+   };
+
+   gpioe: gpio@40021000 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40021000 0x400>;
+    clocks = <&rcc (0x030) (1 << 4)>;
+   };
+
+   gpiof: gpio@40021400 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40021400 0x400>;
+    clocks = <&rcc (0x030) (1 << 5)>;
+   };
+
+   gpiog: gpio@40021800 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40021800 0x400>;
+    clocks = <&rcc (0x030) (1 << 6)>;
+   };
+
+   gpioh: gpio@40021c00 {
+    compatible = "st,stm32-gpio";
+    gpio-controller;
+    #gpio-cells = <2>;
+    reg = <0x40021c00 0x400>;
+    clocks = <&rcc (0x030) (1 << 7)>;
+   };
+  };
+
+  iwdg: watchdog@40003000 {
+   compatible = "st,stm32-watchdog";
+   reg = <0x40003000 0x400>;
+   status = "disabled";
+  };
+
+  wwdg: watchdog@40002c00 {
+   compatible = "st,stm32-window-watchdog";
+   reg = <0x40002c00 0x400>;
+   clocks = <&rcc (0x040) (1 << 11)>;
+   interrupts = <0 7>;
+   status = "disabled";
+  };
+
+  usart1: serial@40011000 {
+   compatible = "st,stm32-usart", "st,stm32-uart";
+   reg = <0x40011000 0x400>;
+   clocks = <&rcc (0x044) (1 << 4)>;
+   resets = <&rctl (((0x24) << 5U) | (4))>;
+   interrupts = <37 0>;
+   status = "disabled";
+  };
+
+  usart2: serial@40004400 {
+   compatible = "st,stm32-usart", "st,stm32-uart";
+   reg = <0x40004400 0x400>;
+   clocks = <&rcc (0x040) (1 << 17)>;
+   resets = <&rctl (((0x20) << 5U) | (17))>;
+   interrupts = <38 0>;
+   status = "disabled";
+  };
+
+  usart6: serial@40011400 {
+   compatible = "st,stm32-usart", "st,stm32-uart";
+   reg = <0x40011400 0x400>;
+   clocks = <&rcc (0x044) (1 << 5)>;
+   resets = <&rctl (((0x24) << 5U) | (5))>;
+   interrupts = <71 0>;
+   status = "disabled";
+  };
+
+  i2c1: i2c@40005400 {
+   compatible = "st,stm32-i2c-v1";
+   clock-frequency = <100000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40005400 0x400>;
+   clocks = <&rcc (0x040) (1 << 21)>;
+   interrupts = <31 0>, <32 0>;
+   interrupt-names = "event", "error";
+   status = "disabled";
+  };
+
+  i2c2: i2c@40005800 {
+   compatible = "st,stm32-i2c-v1";
+   clock-frequency = <100000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40005800 0x400>;
+   clocks = <&rcc (0x040) (1 << 22)>;
+   interrupts = <33 0>, <34 0>;
+   interrupt-names = "event", "error";
+   status = "disabled";
+  };
+
+  i2c3: i2c@40005c00 {
+   compatible = "st,stm32-i2c-v1";
+   clock-frequency = <100000>;
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40005c00 0x400>;
+   clocks = <&rcc (0x040) (1 << 23)>;
+   interrupts = <72 0>, <73 0>;
+   interrupt-names = "event", "error";
+   status = "disabled";
+  };
+
+  spi1: spi@40013000 {
+   compatible = "st,stm32-spi";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40013000 0x400>;
+   clocks = <&rcc (0x044) (1 << 12)>;
+   interrupts = <35 5>;
+   st,spi-data-width = "limited-8-16-bit";
+   status = "disabled";
+  };
+
+  usbotg_fs: usb@50000000 {
+   compatible = "st,stm32-otgfs";
+   reg = <0x50000000 0x40000>;
+   interrupts = <67 0>;
+   interrupt-names = "otgfs";
+   num-bidir-endpoints = <4>;
+   ram-size = <1280>;
+   maximum-speed = "full-speed";
+   phys = <&otgfs_phy>;
+   clocks = <&rcc (0x034) (1 << 7)>,
+     <&rcc ((((0x003 + 1) + 1) + 1) + 1) 0xFF>;
+   status = "disabled";
+  };
+
+  timers1: timers@40010000 {
+   compatible = "st,stm32-timers";
+   reg = <0x40010000 0x400>;
+   clocks = <&rcc (0x044) (1 << 0)>,
+     <&rcc (((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x24) << 5U) | (0))>;
+   interrupts = <24 0>, <25 0>, <26 0>, <27 0>;
+   interrupt-names = "brk", "up", "trgcom", "cc";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+
+   qdec {
+    compatible = "st,stm32-qdec";
+    st,input-filter-level = <0>;
+    status = "disabled";
+   };
+  };
+
+  timers2: timers@40000000 {
+   compatible = "st,stm32-timers";
+   reg = <0x40000000 0x400>;
+   clocks = <&rcc (0x040) (1 << 0)>,
+     <&rcc ((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x20) << 5U) | (0))>;
+   interrupts = <28 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+
+   qdec {
+    compatible = "st,stm32-qdec";
+    st,input-filter-level = <0>;
+    status = "disabled";
+   };
+  };
+
+  timers3: timers@40000400 {
+   compatible = "st,stm32-timers";
+   reg = <0x40000400 0x400>;
+   clocks = <&rcc (0x040) (1 << 1)>,
+     <&rcc ((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x20) << 5U) | (1))>;
+   interrupts = <29 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+
+   qdec {
+    compatible = "st,stm32-qdec";
+    st,input-filter-level = <0>;
+    status = "disabled";
+   };
+  };
+
+  timers4: timers@40000800 {
+   compatible = "st,stm32-timers";
+   reg = <0x40000800 0x400>;
+   clocks = <&rcc (0x040) (1 << 2)>,
+     <&rcc ((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x20) << 5U) | (2))>;
+   interrupts = <30 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+
+   qdec {
+    compatible = "st,stm32-qdec";
+    st,input-filter-level = <0>;
+    status = "disabled";
+   };
+  };
+
+  timers5: timers@40000c00 {
+   compatible = "st,stm32-timers";
+   reg = <0x40000c00 0x400>;
+   clocks = <&rcc (0x040) (1 << 3)>,
+     <&rcc ((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x20) << 5U) | (3))>;
+   interrupts = <50 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+
+   qdec {
+    compatible = "st,stm32-qdec";
+    st,input-filter-level = <0>;
+    status = "disabled";
+   };
+  };
+
+  timers9: timers@40014000 {
+   compatible = "st,stm32-timers";
+   reg = <0x40014000 0x400>;
+   clocks = <&rcc (0x044) (1 << 16)>,
+     <&rcc (((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x24) << 5U) | (16))>;
+   interrupts = <24 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+  };
+
+  timers10: timers@40014400 {
+   compatible = "st,stm32-timers";
+   reg = <0x40014400 0x400>;
+   clocks = <&rcc (0x044) (1 << 17)>,
+     <&rcc (((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x24) << 5U) | (17))>;
+   interrupts = <25 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+  };
+
+  timers11: timers@40014800 {
+   compatible = "st,stm32-timers";
+   reg = <0x40014800 0x400>;
+   clocks = <&rcc (0x044) (1 << 18)>,
+     <&rcc (((((((((((((((((((0x003 + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x24) << 5U) | (18))>;
+   interrupts = <26 0>;
+   interrupt-names = "global";
+   st,prescaler = <0>;
+   status = "disabled";
+
+   pwm {
+    compatible = "st,stm32-pwm";
+    status = "disabled";
+    #pwm-cells = <3>;
+   };
+
+   counter {
+    compatible = "st,stm32-counter";
+    status = "disabled";
+   };
+  };
+
+  rtc: rtc@40002800 {
+   compatible = "st,stm32-rtc";
+   reg = <0x40002800 0x400>;
+   interrupts = <41 0>;
+   clocks = <&rcc (0x040) (1 << 28)>;
+   prescaler = <32768>;
+   alarms-count = <2>;
+   alrm-exti-line = <17>;
+   status = "disabled";
+
+   bbram: backup_regs {
+    compatible = "st,stm32-bbram";
+    st,backup-regs = <20>;
+    status = "disabled";
+   };
+  };
+
+  adc1: adc@40012000 {
+   compatible = "st,stm32f4-adc", "st,stm32-adc";
+   reg = <0x40012000 0x400>;
+   clocks = <&rcc (0x044) (1 << 8)>;
+   clock-names = "adcx";
+   interrupts = <18 0>;
+   #io-channel-cells = <1>;
+   st,adc-resolutions = <12 10 8 6>;
+   sampling-times = <3 15 28 56 84 112 144 480>;
+   st,adc-clock-source = "SYNC";
+   st,adc-sequencer = "programmable";
+   st,adc-oversampler = "none";
+   st,adc-internal-regulator = "none";
+   st,adc-has-injected-support;
+   status = "disabled";
+  };
+
+  dma1: dma@40026000 {
+   compatible = "st,stm32-dma-v1";
+   #dma-cells = <4>;
+   reg = <0x40026000 0x400>;
+   interrupts = <11 0 12 0 13 0 14 0 15 0 16 0 17 0 47 0>;
+   clocks = <&rcc (0x030) (1 << 21)>;
+   status = "disabled";
+  };
+
+  dma2: dma@40026400 {
+   compatible = "st,stm32-dma-v1";
+   #dma-cells = <4>;
+   reg = <0x40026400 0x400>;
+   interrupts = <56 0 57 0 58 0 59 0 60 0 68 0 69 0 70 0>;
+   clocks = <&rcc (0x030) (1 << 22)>;
+   st,mem2mem;
+   status = "disabled";
+  };
+
+  sdmmc1: sdmmc@40012c00 {
+   compatible = "st,stm32-sdmmc";
+   reg = <0x40012c00 0x400>;
+   clocks = <&rcc (0x044) (1 << 11)>,
+     <&rcc ((((0x003 + 1) + 1) + 1) + 1) 0xFF>;
+   resets = <&rctl (((0x24) << 5U) | (11))>;
+   interrupts = <49 0>;
+   status = "disabled";
+  };
+ };
+
+ pwr: power@40007000 {
+  compatible = "st,stm32-pwr";
+  reg = <0x40007000 0x400>;
+  status = "disabled";
+
+  wkup-pins-nb = <1>;
+
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  wkup-pin@1 {
+   reg = <0x1>;
+   wkup-gpios = <&gpioa 0 (1UL << (0))>;
+  };
+ };
+
+ die_temp: dietemp {
+  compatible = "st,stm32-temp-cal";
+  nvmem-cells = <&ts_cal1_otp>, <&ts_cal2_otp>;
+  nvmem-cell-names = "TS_CAL1", "TS_CAL2";
+  ts-cal1-temp = <30>;
+  ts-cal2-temp = <110>;
+  ts-cal-vrefanalog = <3300>;
+  io-channels = <&adc1 16>;
+  status = "disabled";
+ };
+
+ vref: vref {
+  compatible = "st,stm32-vref";
+  nvmem-cells = <&vrefint_otp>;
+  vrefint-cal-mv = <3300>;
+  io-channels = <&adc1 17>;
+  status = "disabled";
+ };
+
+ vbat: vbat {
+  compatible = "st,stm32-vbat";
+  ratio = <4>;
+  io-channels = <&adc1 18>;
+  status = "disabled";
+ };
+
+ otgfs_phy: otgfs_phy {
+  compatible = "usb-nop-xceiv";
+  #phy-cells = <0>;
+ };
+
+ smbus1: smbus1 {
+  compatible = "st,stm32-smbus";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  i2c = <&i2c1>;
+  status = "disabled";
+ };
+
+ smbus2: smbus2 {
+  compatible = "st,stm32-smbus";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  i2c = <&i2c2>;
+  status = "disabled";
+ };
+
+ smbus3: smbus3 {
+  compatible = "st,stm32-smbus";
+  #address-cells = <1>;
+  #size-cells = <0>;
+  i2c = <&i2c3>;
+  status = "disabled";
+ };
+};
+
+&nvic {
+ arm,num-irq-priority-bits = <4>;
+};
+# 8 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401.dtsi" 2 3 4
+
+/ {
+ clocks {
+  plli2s: plli2s {
+   #clock-cells = <0>;
+   compatible = "st,stm32fx-pll-clock";
+   status = "disabled";
+  };
+ };
+
+ soc {
+  compatible = "st,stm32f401", "st,stm32f4", "simple-bus";
+
+  spi2: spi@40003800 {
+   compatible = "st,stm32-spi";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40003800 0x400>;
+   clocks = <&rcc (0x040) (1 << 14)>;
+   interrupts = <36 5>;
+   st,spi-data-width = "limited-8-16-bit";
+   status = "disabled";
+  };
+
+  spi3: spi@40003c00 {
+   compatible = "st,stm32-spi";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40003c00 0x400>;
+   clocks = <&rcc (0x040) (1 << 15)>;
+   interrupts = <51 5>;
+   st,spi-data-width = "limited-8-16-bit";
+   status = "disabled";
+  };
+
+  spi4: spi@40013400 {
+   compatible = "st,stm32-spi";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40013400 0x400>;
+   clocks = <&rcc (0x044) (1 << 13)>;
+   interrupts = <84 5>;
+   st,spi-data-width = "limited-8-16-bit";
+   status = "disabled";
+  };
+
+  i2s2: i2s@40003800 {
+   compatible = "st,stm32-i2s";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40003800 0x400>;
+   clocks = <&rcc (0x040) (1 << 14)>;
+   interrupts = <36 5>;
+   dmas = <&dma1 4 0 ((1 & 0x1) << 10) 3U>,
+          <&dma1 3 0 ((1 & 0x1) << 10) 3U>;
+   dma-names = "tx", "rx";
+   status = "disabled";
+  };
+
+  i2s3: i2s@40003c00 {
+   compatible = "st,stm32-i2s";
+   #address-cells = <1>;
+   #size-cells = <0>;
+   reg = <0x40003c00 0x400>;
+   clocks = <&rcc (0x040) (1 << 15)>;
+   interrupts = <51 5>;
+   dmas = <&dma1 5 0 ((1 & 0x1) << 10) 3U>,
+          <&dma1 0 0 ((1 & 0x1) << 10) 3U>;
+   dma-names = "tx", "rx";
+   status = "disabled";
+  };
+ };
+};
+# 8 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/dts/arm/st/f4/stm32f401Xc.dtsi" 2 3 4
+
+/ {
+ sram0: memory@20000000 {
+  reg = <0x20000000 ((64) * 1024)>;
+ };
+
+ soc {
+  flash-controller@40023c00 {
+   flash0: flash@8000000 {
+    reg = <0x08000000 ((256) * 1024)>;
+   };
+  };
+ };
+};
+# 4 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb.dts" 2
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl.h" 1 3 4
+# 10 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl.h" 3 4
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl-common.h" 1 3 4
+# 11 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/pinctrl/stm32-pinctrl.h" 2 3 4
+# 5 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/boards/others/jag_f401rb_fixed/jag_f401rb/jag_f401rb.dts" 2
+
+
+
+/ {
+    model = "Jag STM32F401RB Custom Board";
+    compatible = "jag,jag-f401rb";
+
+    chosen {
+        zephyr,console = &usart1;
+        zephyr,shell-uart = &usart1;
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+
+
+
+        jag,uart1 = &usart1;
+        jag,uart2 = &usart2;
+        jag,uart6 = &usart6;
+
+        jag,spi1 = &spi1;
+        jag,spi2 = &spi2;
+
+        jag,i2c1 = &i2c1;
+        jag,i2c2 = &i2c2;
+    };
+
+    aliases {
+        led0 = &red_led;
+        led1 = &green_led;
+
+
+
+        sw0 = &switch1;
+        sw1 = &switch2;
+        sw2 = &switch3;
+    };
+
+
+
+    leds {
+        compatible = "gpio-leds";
+
+        red_led: led_0 {
+            gpios = <&gpiob 13 (0 << 0)>;
+            label = "RED LED";
+        };
+
+        green_led: led_1 {
+            gpios = <&gpiob 14 (0 << 0)>;
+            label = "GREEN LED";
+        };
+    };
+
+
+
+    buttons {
+        compatible = "gpio-keys";
+
+        switch1: button_0 {
+            gpios = <&gpioc 8
+                    ((1 << 4) | (1 << 0))>;
+            label = "Switch 1";
+        };
+
+        switch2: button_1 {
+            gpios = <&gpioc 9
+                    ((1 << 4) | (1 << 0))>;
+            label = "Switch 2";
+        };
+
+        switch3: button_2 {
+            gpios = <&gpioc 10
+                    ((1 << 4) | (1 << 0))>;
+            label = "Switch 3";
+        };
+    };
+};
+
+
+
+&flash0 {
+    reg = <0x08000000 ((128) * 1024)>;
+};
+
+
+
+
+
+&clk_hsi {
+    status = "okay";
+};
+
+&rcc {
+    clocks = <&clk_hsi>;
+    clock-frequency = <(((16) * 1000) * 1000)>;
+
+    ahb-prescaler = <1>;
+    apb1-prescaler = <1>;
+    apb2-prescaler = <1>;
+};
+
+
+
+
+
+&gpioa {
+    status = "okay";
+};
+
+&gpiob {
+    status = "okay";
+};
+
+&gpioc {
+    status = "okay";
+};
+
+
+
+
+
+&pinctrl {
+
+
+
+    usart1_tx_pa9: usart1_tx_pa9 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((9) & 0xFU) << 5U) | (((0x7) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+    usart1_rx_pa10: usart1_rx_pa10 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((10) & 0xFU) << 5U) | (((0x7) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+
+
+    usart2_tx_pa2: usart2_tx_pa2 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((2) & 0xFU) << 5U) | (((0x7) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+    usart2_rx_pa3: usart2_rx_pa3 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((3) & 0xFU) << 5U) | (((0x7) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+
+
+    usart6_tx_pc6: usart6_tx_pc6 {
+        pinmux = <((((('C') - 'A') & 0x1FU) << 9U) | (((6) & 0xFU) << 5U) | (((0x8) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+    usart6_rx_pc7: usart6_rx_pc7 {
+        pinmux = <((((('C') - 'A') & 0x1FU) << 9U) | (((7) & 0xFU) << 5U) | (((0x8) & 0x1FU) << 0U))>;
+        bias-pull-up;
+    };
+
+
+
+    spi1_sck_pa5: spi1_sck_pa5 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((5) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+    spi1_miso_pa6: spi1_miso_pa6 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((6) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+    spi1_mosi_pa7: spi1_mosi_pa7 {
+        pinmux = <((((('A') - 'A') & 0x1FU) << 9U) | (((7) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+
+
+    spi2_sck_pb10: spi2_sck_pb10 {
+        pinmux = <((((('B') - 'A') & 0x1FU) << 9U) | (((10) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+    spi2_miso_pc2: spi2_miso_pc2 {
+        pinmux = <((((('C') - 'A') & 0x1FU) << 9U) | (((2) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+    spi2_mosi_pc3: spi2_mosi_pc3 {
+        pinmux = <((((('C') - 'A') & 0x1FU) << 9U) | (((3) & 0xFU) << 5U) | (((0x5) & 0x1FU) << 0U))>;
+    };
+
+
+
+    i2c1_scl_pb6: i2c1_scl_pb6 {
+        pinmux = <((((('B') - 'A') & 0x1FU) << 9U) | (((6) & 0xFU) << 5U) | (((0x4) & 0x1FU) << 0U))>;
+        drive-open-drain;
+        bias-pull-up;
+    };
+
+    i2c1_sda_pb7: i2c1_sda_pb7 {
+        pinmux = <((((('B') - 'A') & 0x1FU) << 9U) | (((7) & 0xFU) << 5U) | (((0x4) & 0x1FU) << 0U))>;
+        drive-open-drain;
+        bias-pull-up;
+    };
+
+
+
+    i2c2_scl_pb10: i2c2_scl_pb10 {
+        pinmux = <((((('B') - 'A') & 0x1FU) << 9U) | (((10) & 0xFU) << 5U) | (((0x4) & 0x1FU) << 0U))>;
+        drive-open-drain;
+        bias-pull-up;
+    };
+
+    i2c2_sda_pb3: i2c2_sda_pb3 {
+        pinmux = <((((('B') - 'A') & 0x1FU) << 9U) | (((3) & 0xFU) << 5U) | (((0x9) & 0x1FU) << 0U))>;
+        drive-open-drain;
+        bias-pull-up;
+    };
+};
+
+
+
+
+
+&usart1 {
+    pinctrl-0 = <&usart1_tx_pa9
+                 &usart1_rx_pa10>;
+
+    pinctrl-names = "default";
+    current-speed = <9600>;
+    status = "okay";
+};
+
+&usart2 {
+    pinctrl-0 = <&usart2_tx_pa2
+                 &usart2_rx_pa3>;
+
+    pinctrl-names = "default";
+    current-speed = <9600>;
+    status = "okay";
+};
+
+&usart6 {
+    pinctrl-0 = <&usart6_tx_pc6
+                 &usart6_rx_pc7>;
+
+    pinctrl-names = "default";
+    current-speed = <9600>;
+    status = "okay";
+};
+
+
+
+
+
+&spi1 {
+    pinctrl-0 = <&spi1_sck_pa5
+                 &spi1_miso_pa6
+                 &spi1_mosi_pa7>;
+
+    pinctrl-names = "default";
+
+    cs-gpios = <&gpioa 4 (1 << 0)>;
+
+    status = "okay";
+};
+
+&spi2 {
+    pinctrl-0 = <&spi2_sck_pb10
+                 &spi2_miso_pc2
+                 &spi2_mosi_pc3>;
+
+    pinctrl-names = "default";
+
+    cs-gpios = <&gpiob 12 (1 << 0)>;
+
+
+
+    status = "disabled";
+};
+
+
+
+
+
+&i2c1 {
+    pinctrl-0 = <&i2c1_scl_pb6
+                 &i2c1_sda_pb7>;
+
+    pinctrl-names = "default";
+
+    clock-frequency = <100000>;
+
+    status = "okay";
+};
+
+&i2c2 {
+    pinctrl-0 = <&i2c2_scl_pb10
+                 &i2c2_sda_pb3>;
+
+    pinctrl-names = "default";
+
+    clock-frequency = <100000>;
+
+    status = "okay";
+};
+&adc1 {
+    status = "okay";
+    st,adc-prescaler = <2>;
+};
+# 0 "<command-line>" 2
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay" 1
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/display/panel.h" 1 3 4
+# 2 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay" 2
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/include/zephyr/dt-bindings/mipi_dbi/mipi_dbi.h" 1 3 4
+# 3 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/samples/raayan_mqtt/app.overlay" 2
+
+
+
+
+/ {
+    chosen {
+        zephyr,display = &ili9341;
+    };
+
+
+    mipi_dbi {
+
+        compatible = "zephyr,mipi-dbi-spi";
+
+        spi-dev = <&spi2>;
+
+        dc-gpios = <&gpioa 8 (0 << 0)>;
+        reset-gpios = <&gpioa 15 (1 << 0)>;
+
+        write-only;
+
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+
+        ili9341: ili9341@0 {
+
+            compatible = "ilitek,ili9341";
+
+            reg = <0>;
+
+            mipi-max-frequency = <4000000>;
+
+            mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+
+            pixel-format = <(0x1 << 4)>;
+
+            width = <240>;
+            height = <320>;
+
+            rotation = <180>;
+
+            display-inversion;
+        };
+    };
+
+
+
+    buzzer_ctrl {
+        compatible = "gpio-leds";
+        buzzer: buzzer_0 {
+            gpios = <&gpiob 12 (0 << 0)>;
+        };
+    };
+
+    lm35: lm35 {
+
+        compatible = "lm35";
+
+        io-channels = <&adc1 10>;
+
+        resolution = <12>;
+
+        status = "okay";
+    };
+};
+
+
+
+&pinctrl {
+
+    adc1_in10_pc0: adc1_in10_pc0 {
+
+        pinmux = <((((('C') - 'A') & 0x1FU) << 9U) | (((0) & 0xFU) << 5U) | (((0x10) & 0x1FU) << 0U))>;
+
+    };
+
+};
+
+
+
+&spi2 {
+
+    status = "okay";
+
+    pinctrl-0 = <
+        &spi2_sck_pb10
+        &spi2_mosi_pc3
+        &spi2_miso_pc2
+    >;
+
+    pinctrl-names = "default";
+
+
+    cs-gpios = <&gpioc 4 (1 << 0)>;
+
+};
+
+
+
+&adc1 {
+
+    status = "okay";
+
+    pinctrl-0 = <&adc1_in10_pc0>;
+
+    pinctrl-names = "default";
+
+    st,adc-prescaler = <2>;
+
+    vref-mv = <3300>;
+
+};
+
+
+
+&clk_lsi {
+    status = "okay";
+};
+
+
+
+&rtc {
+
+    clocks = <&rcc 0x040 0x10000000>,
+             <&rcc 0x003 ((((0x70) & 0xFFFFU) << 0U) | (((8) & 0x1FU) << 16U) | ((((9) - (8)) & 0x3U) << 21U) | ((((2)) & 0xFFU) << 24U))>;
+
+
+    prescaler = <32000>;
+
+    status = "okay";
+
+};
+
+
+
+
+
+
+
+/ {
+    aliases {
+        esp-uart = &usart6;
+    };
+};
+
+&usart6 {
+    status = "okay";
+    current-speed = <115200>;
+};
+# 0 "<command-line>" 2
+# 1 "/home/dell/Zephyr_rtos/zephyrproject/zephyr/misc/empty_file.c"

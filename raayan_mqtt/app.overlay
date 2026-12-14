@@ -1,0 +1,152 @@
+#include <zephyr/dt-bindings/display/panel.h>
+#include <zephyr/dt-bindings/mipi_dbi/mipi_dbi.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/adc/adc.h>
+
+
+/ {
+    chosen {
+        zephyr,display = &ili9341;
+    };
+
+
+    mipi_dbi {
+
+        compatible = "zephyr,mipi-dbi-spi";
+
+        spi-dev = <&spi2>;
+
+        dc-gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+        reset-gpios = <&gpioa 15 GPIO_ACTIVE_LOW>;
+
+        write-only;
+
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+
+        ili9341: ili9341@0 {
+
+            compatible = "ilitek,ili9341";
+
+            reg = <0>;
+
+            mipi-max-frequency = <4000000>;
+
+            mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+
+            pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
+
+            width = <240>;
+            height = <320>;
+
+            rotation = <180>;
+
+            display-inversion;
+        };
+    };
+
+
+    /* Buzzer: PB12 -> 2.2k -> BC847 NPN. HIGH = buzzer ON. Must be driven LOW. */
+    buzzer_ctrl {
+        compatible = "gpio-leds";
+        buzzer: buzzer_0 {
+            gpios = <&gpiob 12 GPIO_ACTIVE_HIGH>;
+        };
+    };
+
+    lm35: lm35 {
+
+        compatible = "lm35";
+
+        io-channels = <&adc1 10>;   /* LM35 on PC0 = ADC1_IN10 */
+
+        resolution = <12>;
+
+        status = "okay";
+    };
+};
+
+
+
+&pinctrl {
+
+    adc1_in10_pc0: adc1_in10_pc0 {
+
+        pinmux = <STM32_PINMUX('C',0,ANALOG)>;
+
+    };
+
+};
+
+
+
+&spi2 {
+
+    status = "okay";
+
+    pinctrl-0 = <
+        &spi2_sck_pb10
+        &spi2_mosi_pc3
+        &spi2_miso_pc2
+    >;
+
+    pinctrl-names = "default";
+
+    /* NOT PB12: PB12 drives the buzzer transistor. PC4 = J4 pin 4 (SPI2_CS). */
+    cs-gpios = <&gpioc 4 GPIO_ACTIVE_LOW>;
+
+};
+
+
+
+&adc1 {
+
+    status = "okay";
+
+    pinctrl-0 = <&adc1_in10_pc0>;
+
+    pinctrl-names = "default";
+
+    st,adc-prescaler = <2>;
+
+    vref-mv = <3300>;   /* board VDDA is 3.3 V */
+
+};
+
+
+
+&clk_lsi {
+    status = "okay";
+};
+
+
+
+&rtc {
+
+    clocks = <&rcc STM32_CLOCK_BUS_APB1 0x10000000>,
+             <&rcc STM32_SRC_LSI RTC_SEL(2)>;
+
+    /* RTC runs from LSI (32 kHz), not a 32.768 kHz crystal */
+    prescaler = <32000>;
+
+    status = "okay";
+
+};
+
+
+/*
+ * Link to the ESP-07 (ESP8266) built into the board: wired to USART6 (PC6 TX / PC7 RX).
+ * Change the alias to &usart2 (J9, PA2/PA3) only if you use an external module instead.
+ * Console stays on USART1.
+ */
+/ {
+    aliases {
+        esp-uart = &usart6;
+    };
+};
+
+&usart6 {
+    status = "okay";
+    current-speed = <115200>;
+};

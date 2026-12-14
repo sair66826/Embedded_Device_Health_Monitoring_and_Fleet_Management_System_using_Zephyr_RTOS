@@ -1,0 +1,4 @@
+west:
+  command: /home/dell/Zephyr_rtos/.venv/bin/west build -p always -b jag_f401rb
+  topdir: /home/dell/Zephyr_rtos/zephyrproject
+  version: 1.5.0
