@@ -15,11 +15,10 @@
 #define DISPLAY_PRIORITY         5
 #define MQTT_PRIORITY            5
 
-/* Debug switches: set to 0 to leave a part out while hunting a problem */
-#define ENABLE_DISPLAY  1
-#define ENABLE_MQTT     1
+ 
 #define HEALTH_PERIOD_S          10
-
+#define WARNING_TEMP             20.0f
+#define CRITICAL_TEMP            26.0f
 LOG_MODULE_REGISTER(device_logger, LOG_LEVEL_INF);
 
 typedef enum { DEVICE_HEALTHY, DEVICE_WARNING, DEVICE_CRITICAL, DEVICE_FAULT } device_state_t;
@@ -51,23 +50,12 @@ static device_status_t device_status;
 static device_state_t previous_state = DEVICE_HEALTHY;
 K_MUTEX_DEFINE(device_status_mutex);
 
-K_MSGQ_DEFINE(sensor_msgq, sizeof(sensor_data_t), 10, 4);
+K_MSGQ_DEFINE(sensor_msgq, sizeof(sensor_data_t), 10, 4);//Store each message starting at a memory address divisible by 4.
 K_MSGQ_DEFINE(logger_msgq, sizeof(event_t), 10, 4);
 K_MSGQ_DEFINE(mqtt_msgq, sizeof(event_t), 10, 4);   /* system manager -> mqtt thread */
 
 /* Raayan board: external LM35 on PA1 (ADC1_IN1), defined in app.overlay */
-/* Buzzer is on PB12 (active HIGH through a transistor). Force it OFF as early as possible. */
-static const struct gpio_dt_spec buzzer = GPIO_DT_SPEC_GET(DT_NODELABEL(buzzer), gpios);
-
-static int buzzer_off(void)
-{
-	if (gpio_is_ready_dt(&buzzer)) {
-		gpio_pin_configure_dt(&buzzer, GPIO_OUTPUT_INACTIVE);
-	}
-	return 0;
-}
-SYS_INIT(buzzer_off, POST_KERNEL, 99);
-
+ 
 static const struct device *const temp_dev = DEVICE_DT_GET(DT_NODELABEL(lm35));
 static const struct device *const rtc = DEVICE_DT_GET(DT_NODELABEL(rtc));
 
@@ -81,7 +69,7 @@ static int read_temperature(float *temperature)
 		return ret;
 	}
 	/* LM35 is an external sensor -> AMBIENT_TEMP (DIE_TEMP is the STM32's internal one) */
-	ret = sensor_channel_get(temp_dev, SENSOR_CHAN_AMBIENT_TEMP, &value);
+	ret = sensor_channel_get(temp_dev, SENSOR_CHAN_AMBIENT_TEMP, &value);//ambient (surrounding environment) \
 	if (ret < 0) {
 		printk("channel_get failed: %d\n", ret);
 		return ret;
@@ -148,9 +136,9 @@ static void system_manager_thread(void *a, void *b, void *c)
 
 		device_state_t st;
 
-		if (!d.sensor_ok)              st = DEVICE_FAULT;
-		else if (d.temperature > 55)   st = DEVICE_CRITICAL;
-		else if (d.temperature > 45)   st = DEVICE_WARNING;
+		if (!d.sensor_ok)               st = DEVICE_FAULT;
+		else if (d.temperature > CRITICAL_TEMP)   st = DEVICE_CRITICAL;
+		else if (d.temperature > WARNING_TEMP)   st = DEVICE_WARNING;
 		else                           st = DEVICE_HEALTHY;
 
 		k_mutex_lock(&device_status_mutex, K_FOREVER);
@@ -171,9 +159,9 @@ static void system_manager_thread(void *a, void *b, void *c)
 			k_msgq_put(&mqtt_msgq, &ev, K_NO_WAIT);
 		}
 
-		printk("Temp: %d.%02d C  State: %s  Time: %02d:%02d:%02d\n",
+		/*printk("Temp: %d.%02d C  State: %s  Time: %02d:%02d:%02d\n",
 		       (int)d.temperature, (int)(d.temperature * 100) % 100 * (d.temperature < 0 ? -1 : 1),
-		       state_to_string(st), d.timestamp.tm_hour, d.timestamp.tm_min, d.timestamp.tm_sec);
+		       state_to_string(st), d.timestamp.tm_hour, d.timestamp.tm_min, d.timestamp.tm_sec);*/
 	}
 }
 
@@ -254,14 +242,7 @@ static struct k_thread sensor_td, system_manager_td, logger_td, display_td, mqtt
 
 int main(void)
 {
-	/* Heartbeat: the green user LED (PB14) blinks once a second while the firmware runs.
-	 * If it blinks but the console is silent, the problem is the serial connection/baud rate. */
-	static const struct gpio_dt_spec hb = GPIO_DT_SPEC_GET(DT_ALIAS(led1), gpios);
-
-	printk("\n== main() reached ==\n");
-	if (gpio_is_ready_dt(&hb)) {
-		gpio_pin_configure_dt(&hb, GPIO_OUTPUT_INACTIVE);
-	}
+	 
 
 	struct rtc_time set_tm = {
 		.tm_year = 2026 - 1900, .tm_mon = 11, .tm_mday = 8,
@@ -282,20 +263,11 @@ int main(void)
 			system_manager_thread, NULL, NULL, NULL, SYSTEM_MANAGER_PRIORITY, 0, K_NO_WAIT);
 	k_thread_create(&logger_td, logger_stack, K_THREAD_STACK_SIZEOF(logger_stack),
 			logger_thread, NULL, NULL, NULL, LOGGER_PRIORITY, 0, K_NO_WAIT);
-#if ENABLE_DISPLAY
 	k_thread_create(&display_td, display_stack, K_THREAD_STACK_SIZEOF(display_stack),
 			display_thread, NULL, NULL, NULL, DISPLAY_PRIORITY, 0, K_NO_WAIT);
-#endif
-#if ENABLE_MQTT
 	k_thread_create(&mqtt_td, mqtt_stack, K_THREAD_STACK_SIZEOF(mqtt_stack),
 			mqtt_thread, NULL, NULL, NULL, MQTT_PRIORITY, 0, K_NO_WAIT);
-#endif
 
-	while (1) {                                   /* heartbeat */
-		if (gpio_is_ready_dt(&hb)) {
-			gpio_pin_toggle_dt(&hb);
-		}
-		k_sleep(K_MSEC(500));
-	}
+	 
 	return 0;
 }
