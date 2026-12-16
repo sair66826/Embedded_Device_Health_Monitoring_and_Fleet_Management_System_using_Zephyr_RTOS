@@ -202,17 +202,17 @@ static void display_thread(void *a, void *b, void *c)
 	}
 }
 
-/*
- * MQTT thread: blocks on mqtt_msgq.
- *  - event arrives            -> publish it immediately
- *  - nothing for 10 seconds   -> publish the device health instead
- */
+
+ /* MQTT thread: blocks on mqtt_msgq.
+      event arrives            -> publish it immediately
+       nothing for 10 seconds   -> publish the device health instead */
+ 
 static void mqtt_thread(void *a, void *b, void *c)
 {
 	event_t ev;
 	device_status_t s;
 
-	esp_link_start();   /* join WiFi + connect to broker; events queue up meanwhile */
+	esp_link_start();   /* join WiFi + connect to broker;*/
 
 	while (1) {
 		if (k_msgq_get(&mqtt_msgq, &ev, K_SECONDS(HEALTH_PERIOD_S)) == 0) {
